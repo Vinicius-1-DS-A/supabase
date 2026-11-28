@@ -4,21 +4,24 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vinicius-1-DS-A/supabase.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Vinicius-1-DS-A/supabase/issues"
+  },
+  "homepage": "https://github.com/Vinicius-1-DS-A/supabase#readme",
   "dependencies": {
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14",
-    "prisma": "^8.0.0-rc.36"
   }
 }

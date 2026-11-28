@@ -1,0 +1,17 @@
+-- Tabela de usuários
+CREATE TABLE IF NOT EXISTS usuarios (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    email VARCHAR(180) NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Tabela de tarefas
+CREATE TABLE IF NOT EXISTS tarefas (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    titulo VARCHAR(200) NOT NULL,
+    descricao TEXT,
+    concluida BOOLEAN DEFAULT FALSE,
+    usuario_id BIGINT REFERENCES usuarios(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);

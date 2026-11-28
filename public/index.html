@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <div class="logo">TaskFlow</div>
+            <p>Gerencie suas tarefas</p>
+        </header>
+
+        <section class="card">
+
+            <h2>Nova tarefa</h2>
+
+            <form id="form-tarefa">
+                <input
+                    id="titulo"
+                    type="text"
+                    placeholder="Título da tarefa"
+                    required
+                >
+
+                <textarea
+                    id="descricao"
+                    placeholder="Descrição..."
+                ></textarea>
+
+                <button type="submit">Adicionar tarefa</button>
+            </form>
+
+        </section>
+
+        <section class="card">
+            <div class="list-header">
+                <h2>Minhas tarefas</h2>
+                <span id="contador">0 tarefas</span>
+            </div>
+
+            <div id="lista-tarefas"></div>
+        </section>
+
+        <footer id="status">
+            Verificando conexão...
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
