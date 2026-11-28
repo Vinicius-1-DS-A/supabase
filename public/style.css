@@ -17,7 +17,7 @@ body {
     margin: auto;
 }
 
-header {
+.header {
     text-align: center;
     margin-bottom: 30px;
 }
@@ -28,7 +28,7 @@ header {
     color: #2563eb;
 }
 
-header p {
+.header p {
     margin-top: 10px;
     color: #64748b;
 }
@@ -54,6 +54,8 @@ input, textarea {
     border-radius: 10px;
     font-size: 15px;
     outline: none;
+    background: white;
+    color: #1e293b;
 }
 
 input:focus, textarea:focus {
@@ -80,8 +82,67 @@ button:hover {
     opacity: 0.85;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 form button {
     width: 100%;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.tab {
+    flex: 1;
+    background: #e2e8f0;
+    color: #475569;
+}
+
+.tab.active {
+    background: #2563eb;
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.mensagem {
+    margin-top: 15px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.mensagem.erro {
+    color: #dc2626;
+}
+
+.mensagem.sucesso {
+    color: #16a34a;
+}
+
+.user-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-card h2 {
+    margin-bottom: 5px;
+}
+
+.user-card p {
+    color: #64748b;
+}
+
+.btn-danger {
+    background: #dc2626;
 }
 
 .list-header {
@@ -120,6 +181,7 @@ form button {
 .tarefa-info p {
     color: #64748b;
     overflow-wrap: anywhere;
+    white-space: pre-wrap;
 }
 
 .tarefa.concluida h3 {
@@ -161,6 +223,11 @@ footer {
 
     .card {
         padding: 18px;
+    }
+
+    .user-card {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .tarefa {

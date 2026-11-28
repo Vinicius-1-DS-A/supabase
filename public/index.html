@@ -9,45 +9,154 @@
 <body>
 
     <main class="container">
-        <header>
+
+        <header class="header">
             <div class="logo">TaskFlow</div>
-            <p>Gerencie suas tarefas</p>
+            <p>Organize suas tarefas</p>
         </header>
 
-        <section class="card">
+        <!-- AUTENTICAÇÃO -->
+        <section id="auth-section" class="card">
 
-            <h2>Nova tarefa</h2>
+            <div class="tabs">
+                <button type="button" id="tab-login" class="tab active">
+                    Login
+                </button>
 
-            <form id="form-tarefa">
+                <button type="button" id="tab-cadastro" class="tab">
+                    Cadastro
+                </button>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="form-login">
+
+                <h2>Entrar</h2>
+
                 <input
-                    id="titulo"
-                    type="text"
-                    placeholder="Título da tarefa"
+                    type="email"
+                    id="login-email"
+                    placeholder="E-mail"
+                    autocomplete="email"
                     required
                 >
 
-                <textarea
-                    id="descricao"
-                    placeholder="Descrição..."
-                ></textarea>
+                <input
+                    type="password"
+                    id="login-senha"
+                    placeholder="Senha"
+                    autocomplete="current-password"
+                    required
+                >
 
-                <button type="submit">Adicionar tarefa</button>
+                <button type="submit" id="btn-login">
+                    Entrar
+                </button>
+
             </form>
+
+            <!-- CADASTRO -->
+            <form id="form-cadastro" class="hidden">
+
+                <h2>Criar conta</h2>
+
+                <input
+                    type="text"
+                    id="cadastro-nome"
+                    placeholder="Nome"
+                    autocomplete="name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="cadastro-email"
+                    placeholder="E-mail"
+                    autocomplete="email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="cadastro-senha"
+                    placeholder="Senha (mínimo 8 caracteres)"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="btn-cadastro">
+                    Criar conta
+                </button>
+
+            </form>
+
+            <p id="auth-mensagem" class="mensagem"></p>
 
         </section>
 
-        <section class="card">
-            <div class="list-header">
-                <h2>Minhas tarefas</h2>
-                <span id="contador">0 tarefas</span>
+        <!-- PAINEL -->
+        <section id="painel" class="hidden">
+
+            <div class="card user-card">
+
+                <div>
+                    <h2 id="nome-usuario">Olá!</h2>
+                    <p>Suas tarefas</p>
+                </div>
+
+                <button id="btn-logout" class="btn-danger">
+                    Sair
+                </button>
+
             </div>
 
-            <div id="lista-tarefas"></div>
+            <section class="card">
+
+                <h2>Nova tarefa</h2>
+
+                <form id="form-tarefa">
+
+                    <input
+                        id="titulo"
+                        type="text"
+                        placeholder="Título da tarefa"
+                        maxlength="200"
+                        required
+                    >
+
+                    <textarea
+                        id="descricao"
+                        placeholder="Descrição..."
+                    ></textarea>
+
+                    <button type="submit" id="btn-tarefa">
+                        Adicionar tarefa
+                    </button>
+
+                </form>
+
+                <p id="tarefa-mensagem" class="mensagem"></p>
+
+            </section>
+
+            <section class="card">
+
+                <div class="list-header">
+                    <h2>Minhas tarefas</h2>
+                    <span id="contador">0 tarefas</span>
+                </div>
+
+                <div id="lista-tarefas"></div>
+
+            </section>
+
         </section>
 
         <footer id="status">
             Verificando conexão...
         </footer>
+
     </main>
 
     <script src="script.js"></script>

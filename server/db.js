@@ -1,13 +1,15 @@
 const { Pool } = require("pg");
-require("dotenv").config({ path: __dirname + "/.env" });
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
 const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    ssl: { rejectUnauthorized: false }
+    ssl: { rejectUnauthorized: false },
+    max: 5
 });
 
 pool.on("error", (err) => {
-    console.error("Erro inesperado no banco:", err);
+    console.error("Erro inesperado no PostgreSQL:", err.message);
 });
 
 module.exports = pool;

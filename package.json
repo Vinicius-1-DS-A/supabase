@@ -20,8 +20,14 @@
   },
   "homepage": "https://github.com/Vinicius-1-DS-A/supabase#readme",
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "pg": "^8.23.1"
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1",
+    "serverless-http": "^4.0.0"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.20.1"
   }
 }
